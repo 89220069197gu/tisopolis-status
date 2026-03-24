@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТИСополис — мой статус</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#0f966e;--green-d:#0a7a58;--green-l:#e1f5ee;
+  --red:#e24b4a;--red-l:#fcebeb;
+  --orange:#ef9f27;--orange-l:#faeeda;
+  --purple-l:#eeedfe;--purple-d:#3c3489;
+  --bg:#f5f7f5;--surface:#fff;--text:#1a2f1a;--muted:#6b7e6b;--border:rgba(0,0,0,.08)
+}
+body{font-family:'Mulish',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:var(--green);padding:16px 20px;display:flex;align-items:center;gap:12px}
+.hl{font-family:'Unbounded',sans-serif;font-size:18px;font-weight:700;color:#fff}
+.hs{font-size:11px;color:rgba(255,255,255,.6);letter-spacing:.1em;margin-top:2px}
+.wrap{max-width:440px;margin:0 auto;padding:20px 16px 48px}
+
+/* LOGIN */
+.login{background:var(--surface);border-radius:16px;padding:24px;border:1px solid var(--border)}
+.lt{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;margin-bottom:5px}
+.ls{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.5}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+.field input{width:100%;height:46px;border:1.5px solid var(--border);border-radius:10px;padding:0 14px;font-family:'Mulish',sans-serif;font-size:15px;color:var(--text);background:#f9faf9;outline:none;transition:border-color .2s}
+.field input:focus{border-color:var(--green);background:#fff}
+.btn{width:100%;height:46px;background:var(--green);color:#fff;border:none;border-radius:10px;font-family:'Mulish',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s,transform .1s;margin-top:4px}
+.btn:hover{background:var(--green-d)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{background:#9fcfbc;cursor:not-allowed}
+.err{background:var(--red-l);border:1px solid #f09595;border-radius:10px;padding:11px 14px;font-size:13px;color:#791f1f;margin-top:12px;display:none}
+
+/* CARD */
+.card{background:var(--surface);border-radius:16px;border:1px solid var(--border);overflow:hidden;margin-top:16px;animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ch{background:var(--green);padding:18px 20px;display:flex;align-items:center;gap:14px}
+.av{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-family:'Unbounded',sans-serif;font-size:16px;font-weight:700;color:#fff;flex-shrink:0}
+.an{font-size:16px;font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap{font-size:12px;color:rgba(255,255,255,.6);margin-top:3px}
+.bout{margin-left:auto;background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:8px;padding:6px 12px;font-family:'Mulish',sans-serif;font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0}
+.bout:hover{background:rgba(255,255,255,.25)}
+.cb{padding:16px 20px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.m{background:#f5f7f5;border-radius:12px;padding:12px;text-align:center}
+.mv{font-family:'Unbounded',sans-serif;font-size:18px;font-weight:700;line-height:1.1}
+.mv.g{color:var(--green)}
+.ml{font-size:11px;color:var(--muted);margin-top:4px}
+.lr{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:13px}
+.ln{font-size:16px;font-weight:600}
+.ls2{font-size:12px;color:var(--muted);margin-top:3px}
+.badge{display:inline-flex;align-items:center;font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px}
+.bg{background:var(--green-l);color:var(--green-d)}
+.by{background:var(--orange-l);color:#854f0b}
+.br{background:var(--red-l);color:#791f1f}
+.pw{margin-bottom:13px}
+.pl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.pt{height:6px;background:#e8ede8;border-radius:3px;overflow:hidden}
+.pf{height:100%;border-radius:3px;background:var(--green);transition:width .5s}
+.pf.w{background:var(--orange)}
+.pf.d{background:var(--red)}
+.ub{border-radius:12px;padding:12px 14px;margin-bottom:13px;border:1px solid}
+.ub.lk{background:var(--green-l);border-color:#9fe1cb}
+.ub.pd{background:var(--orange-l);border-color:#fac775}
+.ut{font-size:13px;font-weight:600}
+.us{font-size:12px;margin-top:3px}
+.ub.lk .ut{color:var(--green-d)}
+.ub.lk .us{color:#0f6e56}
+.ub.pd .ut{color:#854f0b}
+.ub.pd .us{color:#633806}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.info-row:last-child{border-bottom:none}
+.ik{font-size:13px;color:var(--muted)}
+.iv{font-size:13px;font-weight:600;color:var(--text)}
+.loading{background:var(--surface);border-radius:16px;padding:32px;text-align:center;margin-top:16px;border:1px solid var(--border)}
+.sp{width:26px;height:26px;border:2.5px solid #e0e8e0;border-top-color:var(--green);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hl">ТИС</div>
+  <div>
+    <div style="font-size:15px;font-weight:600;color:#fff">ТИСополис</div>
+    <div class="hs">МОЙ СТАТУС</div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="login" id="login-box">
+    <div class="lt">Узнать статус в ТИСополисе</div>
+    <div class="ls">Введите ваш номер телефона, чтобы увидеть свой уровень в программе лояльности</div>
+    <div class="field">
+      <label>Номер телефона</label>
+      <input type="tel" id="ph" placeholder="79XXXXXXXXX" maxlength="11" onkeydown="if(event.key==='Enter')go()">
+    </div>
+    <button class="btn" id="btn" onclick="go()">Посмотреть мой статус</button>
+    <div class="err" id="err"></div>
+  </div>
+  <div id="result"></div>
+</div>
+<script>
+const URL = 'https://script.google.com/macros/s/AKfycbw7nmykNGog64ta9RaobC8V0IE6nPlCNSezXJfctSz4BKMzsiBwIFudElX0j0f8hyvI/exec';
+const L = ['','🥉 Бронза','🥈 Серебро','🥇 Золото','💎 Платина','⭐ ВИП'];
+
+function go() {
+  const phone = (document.getElementById('ph').value||'').replace(/\D/g,'');
+  const err = document.getElementById('err');
+  err.style.display = 'none';
+  if (!phone || phone.length < 10) { showErr('Введите корректный номер — 11 цифр начиная с 7'); return; }
+  document.getElementById('btn').disabled = true;
+  document.getElementById('result').innerHTML = '<div class="loading"><div class="sp"></div><div style="font-size:13px;color:var(--muted)">Загружаем ваши данные...</div></div>';
+
+  const cb = 'cb' + Date.now();
+  window[cb] = d => {
+    delete window[cb];
+    document.getElementById('script-tmp')?.remove();
+    document.getElementById('btn').disabled = false;
+    if (d.ok) { document.getElementById('login-box').style.display='none'; render(d); }
+    else showErr(d.error || 'Ошибка загрузки');
+  };
+  const s = document.createElement('script');
+  s.id = 'script-tmp';
+  s.src = URL + '?callback=' + cb + '&phone=' + phone;
+  s.onerror = () => { showErr('Не удалось подключиться. Попробуйте позже.'); document.getElementById('btn').disabled=false; delete window[cb]; };
+  document.head.appendChild(s);
+  setTimeout(()=>{ if(window[cb]){ showErr('Превышено время ожидания.'); delete window[cb]; document.getElementById('btn').disabled=false; }},10000);
+}
+
+function showErr(msg) {
+  const e = document.getElementById('err');
+  e.textContent = msg; e.style.display = 'block';
+  document.getElementById('result').innerHTML = '';
+}
+
+function render(d) {
+  const el = document.getElementById('result');
+  const lvl = d.activeLevel || 0;
+  const dl = d.daysLeft;
+  let fc='', fp=0;
+  if (dl!==null&&!isNaN(dl)&&dl!=='') {
+    if (dl<=7)  { fc='d'; fp=Math.round(dl/90*100); }
+    else if(dl<=30){ fc='w'; fp=Math.round(dl/90*100); }
+    else { fp=Math.round(dl/90*100); }
+  }
+
+  const progress = (dl!==null&&!isNaN(dl)&&dl!=='') ? `
+    <div class="pw"><div class="pl"><span>до отката уровня</span><span>${dl} из 90 дней</span></div>
+    <div class="pt"><div class="pf ${fc}" style="width:${fp}%"></div></div></div>` : '';
+
+  let upgrade = '';
+  if (d.upgradeTo) {
+    const un = L[d.upgradeTo]||'';
+    upgrade = d.upgradeLocked
+      ? `<div class="ub lk"><div class="ut">Апгрейд закреплён</div><div class="us">${un} зафиксирован · каждая новая сделка +1 ступень</div></div>`
+      : `<div class="ub pd"><div class="ut">Апгрейд активен — ожидает сделки</div><div class="us">Закройте сделку до ${d.upgradeExpires||'?'} и зафиксируйте ${un}</div></div>`;
+  }
+
+  const lvlName = (d.levelName||L[lvl]||'—').replace(/ \(пол:.*?\) 🔒| 🔒/g,'');
+  const ini = (d.name||'').split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
+
+  // Блок рейтинга
+  let ratingHtml = '';
+  if (d.ratingPlace) {
+    const medals = ['','🥇 ','🥈 ','🥉 '];
+    const medal = d.ratingPlace<=3 ? medals[d.ratingPlace] : '';
+    ratingHtml = `<div class="info-row" style="border-top:2px solid var(--border);margin-top:6px;padding-top:12px">
+      <span class="ik" style="font-weight:600;color:var(--text)">Место в рейтинге</span>
+      <span class="iv" style="font-size:17px;color:var(--green)">${medal}${d.ratingPlace} место</span>
+    </div>`;
+    if (d.ratingPlace > 1 && d.gapToNext) {
+      ratingHtml += `<div style="font-size:12px;color:var(--muted);text-align:right;margin-top:4px">
+        до ${d.ratingPlace-1} места не хватает <span style="font-weight:600;color:var(--text)">${new Intl.NumberFormat('ru').format(d.gapToNext)} ₽</span>
+      </div>`;
+    }
+  }
+
+  // Строка минимального уровня — только если пол заполнен
+  const floorRow = d.floor ? `<div class="info-row"><span class="ik">Минимальный уровень</span><span class="iv">${L[d.floor]||'—'}</span></div>` : '';
+
+  el.innerHTML = `
+  <div class="card">
+    <div class="ch">
+      <div class="av" style="font-size:11px;letter-spacing:.02em">ТИС</div>
+      <div style="flex:1;min-width:0">
+        <div class="an">Участник программы</div>
+        <div class="ap">${d.phone}</div>
+      </div>
+      <button class="bout" onclick="logout()">Выйти</button>
+    </div>
+    <div class="cb">
+      <div class="metrics">
+        <div class="m"><div class="mv g">${lvl}</div><div class="ml">уровень</div></div>
+        <div class="m"><div class="mv">${d.bonus||'—'}</div><div class="ml">надбавка</div></div>
+        <div class="m"><div class="mv">${d.dealsCount||0}</div><div class="ml">сделок</div></div>
+      </div>
+      <div class="lr" style="border-bottom:none;padding-bottom:0">
+        <div class="ln">${lvlName}</div>
+      </div>
+      ${progress}
+      ${upgrade}
+      <div>
+        <div class="info-row"><span class="ik">Скидка клиенту</span><span class="iv">${d.discount||'—'}</span></div>
+        ${floorRow}
+        ${ratingHtml}
+      </div>
+    </div>
+  </div>`;
+}
+
+function logout() {
+  document.getElementById('login-box').style.display='block';
+  document.getElementById('result').innerHTML='';
+  document.getElementById('ph').value='';
+  document.getElementById('err').style.display='none';
+}
+</script>
+</body>
+</html>
